@@ -59,7 +59,7 @@ input[type=range]{width:100%;accent-color:var(--green)}select{background:var(--p
 
 <section id="quiz" class="view"><h2>🧠 Futbol bilgi yarışması</h2><div class="panel"><div class="row"><b id="qcount">Soru 1 / 3</b><span class="stat" id="points">0 puan</span></div><h3 id="question">Bir futbol takım sahada kaç oyuncuyla başlar?</h3><div id="answers"></div><p id="feedback" class="muted"></p><button id="next" onclick="nextQuestion()" style="display:none">Sonraki soru</button><button class="secondary" onclick="restartQuiz()">Yeniden başla</button></div></section>
 
-<section id="stats" class="view"><h2>📈 Futbol sözlüğü</h2><div class="panel"><b>Asist</b><p class="muted">Golü atan oyuncuya gol pasını veren oyuncunun katkısı.</p><b>Hat-trick</b><p class="muted">Bir oyuncunun aynı maçta üç gol atması.</p><b>Penaltı</b><p class="muted">Ceza alanında belirli bir direkt serbest vuruş ihlalinde verilen vuruş.</p><b>Ofsayt</b><p class="muted">Hücum oyuncusunun pas anındaki konumu ve oyuna etkisine göre değerlendirilen kural.</p></div></section>
+<section id="stats" class raf="view"><h2>📈 Futbol sözlüğü</h2><div class="panel"><b>Asist</b><p class="muted">Golü atan oyuncuya gol pasını veren oyuncunun katkısı.</p><b>Hat-trick</b><p class="muted">Bir oyuncunun aynı maçta üç gol atması.</p><b>Penaltı</b><p class="muted">Ceza alanında belirli bir direkt serbest vuruş ihlalinde verilen vuruş.</p><b>Ofsayt</b><p class="muted">Hücum oyuncusunun pas anındaki konumu ve oyuna etkisine göre değerlendirilen kural.</p></div></section>
 </main>
 <nav>
 <button class="active" data-page="home" onclick="show('home')"><span>🏠</span>Ana sayfa</button>
@@ -83,4 +83,18 @@ function restartQuiz(){qi=0;score=0;document.getElementById('points').textConten
 renderSquad();drawQ();
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 </script>
-</body></html>
+ <a href="superlig.html" style="
+display:block;
+background:#16a34a;
+color:white;
+padding:16px;
+margin:15px;
+border-radius:12px;
+text-align:center;
+text-decoration:none;
+font-weight:bold;
+font-size:20px;">
+🏆 SÜPER LİG VE CANLI MAÇLAR
+</a>
+</body>
+</html>
