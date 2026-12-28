@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="FUTBOL 360: Futbol takımları, ofsayt antrenmanı, futbol bilgi yarışması ve menajerlik modu.">
+<meta name="robots" content="index,follow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FUTBOL 360">
+<title>FUTBOL 360 | Futbolun Merkezi</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f30;--panel2:#1d2a3e;--green:#34d399;--muted:#9aabc2;--white:#f4f7fb;--line:#2b3a50}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#08101d 65%);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(84px + env(safe-area-inset-bottom))}
+header{padding:20px 4px 14px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:4px}.ball{font-size:30px}
+h2{font-size:19px;margin:20px 0 12px}.hero{background:linear-gradient(120deg,#176b51,#173b43 60%,#23344b);padding:20px;border-radius:22px;box-shadow:0 12px 30px #0005}.hero small{color:#c6f7e5}.hero h1{font-size:25px;margin:8px 0}.hero p{margin:0;color:#d7eee8;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.card .emoji{font-size:24px}.card b{display:block;margin:8px 0 4px}.muted{color:var(--muted);font-size:12px;line-height:1.45}
+button,select{font:inherit}button{border:0;border-radius:12px;padding:11px 13px;background:var(--green);color:#06251b;font-weight:800;cursor:pointer}button.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}button:active{transform:scale(.98)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:18px;margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.score{font-size:24px;font-weight:900}.tag{font-size:10px;background:#3a2d19;color:#ffd48a;padding:5px 8px;border-radius:20px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:5}
+nav button{background:none;color:var(--muted);padding:7px 3px;font-size:10px;font-weight:600;display:flex;flex-direction:column;gap:3px;align-items:center;flex:1}nav button span{font-size:19px}nav button.active{color:var(--green)}
+.view{display:none}.view.active{display:block}
+.field{position:relative;height:210px;border:2px solid #d9f7e7;border-radius:12px;background:repeating-linear-gradient(0deg,#13734c,#13734c 35px,#116844 35px,#116844 70px);overflow:hidden;margin:12px 0}
+.field:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #d9f7e7aa}.field:after{content:"";position:absolute;width:85px;height:85px;border:1px solid #d9f7e7aa;border-radius:50%;left:calc(50% - 42px);top:calc(50% - 42px)}
+.player{position:absolute;z-index:2;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#f8fafc;color:#102030;font-size:11px;font-weight:900;border:2px solid #102030;left:50%;top:40%;transform:translate(-50%,-50%);touch-action:none}
+.defender{background:#fbbf24}.ballmark{background:#fff}
+input[type=range]{width:100%;accent-color:var(--green)}select{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;margin:8px 0}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:var(--panel2);color:white;border:1px solid var(--line)}.option.correct{border-color:var(--green);background:#123b32}.option.wrong{border-color:#fb7185}
+.smallnote{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+.stat{font-size:25px;font-weight:900;color:var(--green)}
+</style>
+</head>
+<body>
+<header><div><div class="logo">FUTBOL <span>360</span></div><div class="sub">Futbolun merkezi • Taraftar modu</div></div><div class="ball">⚽</div></header>
+
+<main>
+<section id="home" class="view active">
+ <div class="hero"><small>SAHAYA HOŞ GELDİN</small><h1>Maç senin, heyecan senin!</h1><p>Takımları keşfet, futbol bilgini test et ve ofsayt kuralını öğren.</p></div>
+ <h2>Hızlı erişim</h2>
+ <div class="grid">
+  <div class="card" onclick="show('scores')"><div class="emoji">📊</div><b>Skor merkezi</b><div class="muted">Örnek maç sonuçları</div></div>
+  <div class="card" onclick="show('offside')"><div class="emoji">🚩</div><b>Ofsayt antrenmanı</b><div class="muted">Oyuncunun yerini değiştir</div></div>
+  <div class="card" onclick="show('quiz')"><div class="emoji">🧠</div><b>Bilgi yarışması</b><div class="muted">Futbolunu konuştur</div></div>
+  <div class="card" onclick="show('manager')"><div class="emoji">🏆</div><b>Menajerlik</b><div class="muted">İlk 11'ini kur</div></div>
+ </div>
+ <h2>Bugünün futbol notu</h2><div class="panel"><b>Ofsaytın püf noktası</b><p class="muted">Karar, takım arkadaşı topa oynadığı anda değerlendirilir. Sadece ileride durmak tek başına ofsayt değildir.</p></div>
+</section>
+
+<section id="scores" class="view"><h2>📊 Skor merkezi</h2><div class="panel"><div class="row"><b>Galatasaray</b><span class="score">2 - 1</span><b>Fenerbahçe</b></div><div class="row muted"><span>Örnek maç</span><span class="tag">DEMO</span></div></div><div class="panel"><div class="row"><b>Real Madrid</b><span class="score">3 - 0</span><b>Barcelona</b></div><div class="row muted"><span>Örnek maç</span><span class="tag">DEMO</span></div></div><p class="smallnote">Bu skorlar temsili örneklerdir; canlı maç verisi değildir.</p></section>
+
+<section id="teams" class="view"><h2>🛡️ Takımlar</h2><div class="panel"><label for="team">Takım seç</label><select id="team" onchange="teamInfo()"><option>Galatasaray</option><option>Fenerbahçe</option><option>Beşiktaş</option><option>Trabzonspor</option><option>Real Madrid</option><option>Barcelona</option><option>Liverpool</option><option>Manchester City</option></select><div id="teamtext" class="muted">Seçtiğin takım hakkında kısa notlar burada görünecek.</div></div><div class="panel"><b>Takımını destekle!</b><p class="muted">Bu bölüm örnek takım seçimi içindir; resmi kadro ve puan tablosu içermez.</p></div></section>
+
+<section id="offside" class="view"><h2>🚩 Ofsayt oyunu</h2><div class="panel"><div class="row"><b>Hücum oyuncusunu kaydır</b><span class="tag">EĞİTİM</span></div><p class="muted">Sarı çizgi son savunmacıyı temsil eder. Beyaz oyuncuyu kaydırıp sonucu gör.</p><div class="field" id="field"><div class="player defender" style="left:62%;top:50%">S</div><div class="player ballmark" id="attacker" style="left:48%;top:50%">A</div><div class="player" style="left:20%;top:75%">T</div></div><label class="muted" for="pos">Hücum oyuncusunun konumu</label><input id="pos" type="range" min="15" max="88" value="48" oninput="offside()"><div class="row"><b id="offresult">Oyunda</b><span id="posval" class="muted">%48</span></div><p class="smallnote">Basitleştirilmiş eğitim simülasyonu: Gerçek kararda topun konumu, ikinci son rakip ve pas anı ile oyuna müdahale de değerlendirilir.</p></div></section>
+
+<section id="manager" class="view"><h2>🏆 Menajerlik modu</h2><div class="panel"><b>İlk 11'ini kur</b><p class="muted">Mevki seçerek örnek kadronu oluştur.</p><div id="squad"></div><select id="position"><option>Kaleci</option><option>Defans</option><option>Orta saha</option><option>Forvet</option></select><input id="playername" placeholder="Oyuncu adı" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:white;margin:8px 0"><button onclick="addPlayer()">Kadroya ekle</button><button class="secondary" onclick="clearSquad()">Sıfırla</button></div></section>
+
+<section id="quiz" class="view"><h2>🧠 Futbol bilgi yarışması</h2><div class="panel"><div class="row"><b id="qcount">Soru 1 / 3</b><span class="stat" id="points">0 puan</span></div><h3 id="question">Bir futbol takım sahada kaç oyuncuyla başlar?</h3><div id="answers"></div><p id="feedback" class="muted"></p><button id="next" onclick="nextQuestion()" style="display:none">Sonraki soru</button><button class="secondary" onclick="restartQuiz()">Yeniden başla</button></div></section>
+
+<section id="stats" class="view"><h2>📈 Futbol sözlüğü</h2><div class="panel"><b>Asist</b><p class="muted">Golü atan oyuncuya gol pasını veren oyuncunun katkısı.</p><b>Hat-trick</b><p class="muted">Bir oyuncunun aynı maçta üç gol atması.</p><b>Penaltı</b><p class="muted">Ceza alanında belirli bir direkt serbest vuruş ihlalinde verilen vuruş.</p><b>Ofsayt</b><p class="muted">Hücum oyuncusunun pas anındaki konumu ve oyuna etkisine göre değerlendirilen kural.</p></div></section>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><span>🏠</span>Ana sayfa</button>
+<button data-page="scores" onclick="show('scores')"><span>📊</span>Skor</button>
+<button data-page="teams" onclick="show('teams')"><span>🛡️</span>Takımlar</button>
+<button data-page="offside" onclick="show('offside')"><span>🚩</span>Ofsayt</button>
+<button data-page="quiz" onclick="show('quiz')"><span>🧠</span>Quiz</button>
+</nav>
+<script>
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0)}
+function teamInfo(){let t=document.getElementById('team').value;document.getElementById('teamtext').textContent=t+' seçildi. Bu prototipte takım bilgileri örnek amaçlıdır.'}
+function offside(){let v=+document.getElementById('pos').value;document.getElementById('attacker').style.left=v+'%';document.getElementById('posval').textContent='%'+v;let out=document.getElementById('offresult');out.textContent=v>62?'Ofsayt konumunda (örnek)':'Oyunda (örnek)';out.style.color=v>62?'#fbbf24':'#34d399'}
+let squad=[];function renderSquad(){document.getElementById('squad').innerHTML=squad.length?squad.map((p,i)=>'<div class="row" style="padding:7px 0;border-bottom:1px solid #2b3a50"><span>'+p.pos+' — '+p.name+'</span><button class="secondary" onclick="removePlayer('+i+')">Sil</button></div>').join(''):'<p class="muted">Henüz oyuncu eklemedin.</p>'}
+function addPlayer(){let n=document.getElementById('playername').value.trim();if(!n)return; if(squad.length>=11){alert('Kadro 11 oyuncuya ulaştı.');return}squad.push({pos:document.getElementById('position').value,name:n});document.getElementById('playername').value='';renderSquad()}
+function removePlayer(i){squad.splice(i,1);renderSquad()}function clearSquad(){squad=[];renderSquad()}
+const qs=[{q:'Bir futbol takımı sahada kaç oyuncuyla başlar?',a:['9','10','11'],c:2},{q:'Bir maçın normal süresi kaç dakikadır?',a:['80','90','100'],c:1},{q:'Kalecinin temel görevi nedir?',a:['Gol atmak','Kaleyi korumak','Taç atmak'],c:1}];let qi=0,score=0,answered=false;
+function drawQ(){answered=false;document.getElementById('qcount').textContent='Soru '+(qi+1)+' / '+qs.length;document.getElementById('question').textContent=qs[qi].q;document.getElementById('feedback').textContent='';document.getElementById('next').style.display='none';document.getElementById('answers').innerHTML=qs[qi].a.map((a,i)=>'<button class="option" onclick="answer('+i+',this)">'+a+'</button>').join('')}
+function answer(i,b){if(answered)return;answered=true;let ok=i===qs[qi].c;if(ok)score++;document.getElementById('points').textContent=score+' puan';b.classList.add(ok?'correct':'wrong');document.getElementById('feedback').textContent=ok?'Doğru cevap! ⚽':'Doğru cevap: '+qs[qi].a[qs[qi].c];document.getElementById('next').style.display='inline-block';document.getElementById('next').textContent=qi===qs.length-1?'Sonucu gör':'Sonraki soru'}
+function nextQuestion(){if(qi<qs.length-1){qi++;drawQ()}else{document.getElementById('question').textContent='Yarışma bitti! '+score+'/'+qs.length+' doğru yaptın.';document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent='Tekrar deneyerek puanını yükseltebilirsin.';document.getElementById('next').style.display='none'}}
+function restartQuiz(){qi=0;score=0;document.getElementById('points').textContent='0 puan';drawQ()}
+renderSquad();drawQ();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script>
+</body></html>
