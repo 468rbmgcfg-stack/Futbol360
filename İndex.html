@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>FUTBOL 360 - Futbolun Merkezi</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#e8b84b;--bg:#090909;--card:#181818}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{background:#111;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #40321c;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:430px;padding:65px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#090909 5%,#090909cc 55%,#09090933),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1500') center/cover}
+.hero h1{font-size:clamp(45px,8vw,78px);margin:12px 0}
+.gold{color:var(--gold)}
+.hero p{max-width:500px;line-height:1.7;color:#ddd}
+button,.btn{background:var(--gold);color:#111;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:38px 5%}
+h2{border-left:4px solid var(--gold);padding-left:13px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card,.panel{background:var(--card);border:1px solid #303030;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:175px;object-fit:cover;display:block}
+.inside{padding:16px}
+.muted{color:#aaa;font-size:14px;line-height:1.6}
+.panel{padding:20px}
+.match{display:flex;justify-content:space-between;align-items:center;padding:15px 5px;border-bottom:1px solid #333;gap:8px}
+.live{color:#ff5555;font-weight:bold;font-size:12px}
+table{width:100%;border-collapse:collapse;min-width:300px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #333}
+th{color:var(--gold)}
+.scroll{overflow-x:auto}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.options button{background:#292929;color:white;border:1px solid #555}
+.options button:hover{border-color:var(--gold);color:var(--gold)}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #333}
+@media(max-width:600px){
+ header{justify-content:center;gap:15px}
+ nav{justify-content:center}
+ .hero{min-height:370px;padding:40px 6%}
+ .options{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">FUTBOL <span style="color:white">360</span></div>
+<nav>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#canli">Canlı Maçlar</a>
+<a href="#superlig">Süper Lig</a>
+<a href="#dunya">Dünya</a>
+<a href="#haberler">Haberler</a>
+<a href="#magazin">Magazin</a>
+<a href="#kariyer">Kariyer</a>
+</nav>
+</header>
+
+<section class="hero" id="anasayfa">
+<div>
+<div class="gold">FUTBOLUN YENİ ADRESİ</div>
+<h1>FUTBOL<br><span class="gold">360</span></h1>
+<p>Canlı skorlar, futbol haberleri, yıldız oyuncular ve kendi takımını kuracağın kariyer modu. Futbolun her yönü burada!</p>
+<a class="btn" href="#kariyer">Kariyer Moduna Başla</a>
+</div>
+</section>
+
+<section>
+<h2>⭐ Futbol Dünyasının Yıldızları</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?w=600" alt="Futbol sahası"><div class="inside"><h3>Lionel Messi</h3><p class="muted">Arjantin</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600" alt="Futbol stadyumu"><div class="inside"><h3>Cristiano Ronaldo</h3><p class="muted">Portekiz</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600" alt="Futbol karşılaşması"><div class="inside"><h3>Kylian Mbappé</h3><p class="muted">Fransa</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=600" alt="Futbol maçı"><div class="inside"><h3>Mauro Icardi</h3><p class="muted">Arjantin</p></div></div>
+</div>
+<p class="muted">Not: Bunlar futbol temalı örnek fotoğraflardır; gerçek futbolcu portreleri değildir.</p>
+</section>
+
+<section id="canli">
+<h2>🔴 Canlı Maç Merkezi</h2>
+<div class="panel">
+<h3>Canlı maçlar ve skorlar</h3>
+<p class="muted">Canlı maç verileri henüz bir skor servisine bağlanmadı. Gerçek skorlar bağlandığında burada otomatik gösterilecek.</p>
+<div class="match"><span>⚽ Maç skorları</span><span class="live">VERİ BEKLENİYOR</span></div>
+<div class="match"><span>📺 Maçı izle</span><span class="muted">Resmî yayıncı bağlantıları</span></div>
+<div class="match"><span>🎬 Maç özetleri</span><span class="muted">Resmî video bağlantıları</span></div>
+<p class="muted">Yayın bağlantıları yalnızca yayın hakkı bulunan resmî kaynaklardan eklenecek.</p>
+</div>
+</section>
+
+<section id="superlig">
+<h2>🇹🇷 Süper Lig</h2>
+<div class="panel">
+<h3>Puan Durumu</h3>
+<p class="muted">Gerçek lig verisi bağlandığında güncel tablo burada görünecek.</p>
+<div class="scroll">
+<table>
+<tr><th>Sıra</th><th>Takım</th><th>O</th><th>P</th></tr>
+<tr><td>1</td><td>Veri bekleniyor</td><td>-</td><td>-</td></tr>
+<tr><td>2</td><td>Veri bekleniyor</td><td>-</td><td>-</td></tr>
+<tr><td>3</td><td>Veri bekleniyor</td><td>-</td><td>-</td></tr>
+</table>
+</div>
+<h3>Fikstür ve Sonuçlar</h3>
+<p class="muted">Maç tarihleri ve sonuçları veri bağlantısıyla eklenecek.</p>
+</div>
+</section>
+
+<section id="dunya">
+<h2>🌍 Dünya Futbolu</h2>
+<div class="grid">
+<div class="card"><div class="inside"><h3>🏆 Şampiyonlar Ligi</h3><p class="muted">Maçlar ve sonuçlar</p></div></div>
+<div class="card"><div class="inside"><h3>🏴 Premier League</h3><p class="muted">İngiltere</p></div></div>
+<div class="card"><div class="inside"><h3>🇪🇸 La Liga</h3><p class="muted">İspanya</p></div></div>
+<div class="card"><div class="inside"><h3>🇩🇪 Bundesliga</h3><p class="muted">Almanya</p></div></div>
+<div class="card"><div class="inside"><h3>🇮🇹 Serie A</h3><p class="muted">İtalya</p></div></div>
+</div>
+</section>
+
+<section id="haberler">
+<h2>📰 Futbol Haberleri</h2>
+<div class="panel">
+<h3>Son Dakika Haberleri</h3>
+<p class="muted">Güncel futbol haberleri için haber servisi bağlantısı eklenecek.</p>
+</div>
+</section>
+
+<section id="magazin">
+<h2>🌟 Futbol Magazin</h2>
+<div class="grid">
+<div class="card"><div class="inside"><h3>📸 Futbolcuların Dünyası</h3><p class="muted">Kamuya açık sosyal medya paylaşımları.</p></div></div>
+<div class="card"><div class="inside"><h3>🎤 Röportajlar</h3><p class="muted">Futbolculardan açıklamalar.</p></div></div>
+<div class="card"><div class="inside"><h3>🔥 Transfer Gündemi</h3><p class="muted">Transfer haberleri ve iddialar.</p></div></div>
+<div class="card"><div class="inside"><h3>🏆 Özel Anlar</h3><p class="muted">Ödüller ve futbol etkinlikleri.</p></div></div>
+</div>
+</section>
+
+<section id="kariyer">
+<h2>🎲 Kariyer Modu</h2>
+<div class="panel">
+<h3>Kendi İlk 11'ini Kur!</h3>
+<p class="muted">Zarı at. Dört futbolcudan birini seç. 11 kişilik takımını tamamla.</p>
+<button onclick="roll()">🎲 Futbolcu Getir</button>
+<div class="options" id="options"></div>
+<p id="message" class="muted">Henüz seçim yapmadın.</p>
+<h3>Takımım: <span id="count">0</span>/11</h3>
+<div id="squad" class="muted">Henüz futbolcu yok.</div>
+<br>
+<label for="formation">Diziliş:</label>
+<select id="formation" style="padding:10px;background:#222;color:white;border-radius:6px">
+<option>4-3-3</option>
+<option>4-4-2</option>
+<option>4-2-3-1</option>
+<option>3-5-2</option>
+<option>3-4-3</option>
+<option>5-3-2</option>
+<option>4-1-4-1</option>
+</select>
+</div>
+</section>
+
+<section id="hesap">
+<h2>👤 Üyelik Sistemi</h2>
+<div class="panel">
+<p class="muted">E-posta ile kayıt, giriş, şifre yenileme ve profil sistemi sonraki aşamada güvenli sunucu bağlantısıyla eklenecek.</p>
+</div>
+</section>
+
+<section>
+<h2>🏆 Çevrimiçi Maçlar</h2>
+<div class="panel">
+<p class="muted">Diğer kullanıcılarla çevrimiçi maç yapabilmek için kullanıcı hesapları ve gerçek zamanlı oyun sunucusu kurulacak.</p>
+</div>
+</section>
+
+<footer>© 2026 FUTBOL 360 | Futbolun Her Yönü</footer>
+
+<script>
+const players=[
+"Lionel Messi","Cristiano Ronaldo","Kylian Mbappé","Mauro Icardi",
+"Arda Güler","Hakan Çalhanoğlu","Victor Osimhen","Kevin De Bruyne",
+"Erling Haaland","Lamine Yamal","Jude Bellingham","Mohamed Salah",
+"Harry Kane","Vinícius Júnior","Kenan Yıldız","İlkay Gündoğan",
+"Orkun Kökçü","Rafael Leão","Luka Modrić","Antoine Griezmann"
+];
+
+let squad=[];
+let current=[];
+
+function roll(){
+ if(squad.length>=11){
+  document.getElementById("message").textContent="Takımın tamamlandı!";
+  return;
+ }
+ current=[...players].filter(p=>!squad.includes(p)).sort(()=>Math.random()-.5).slice(0,4);
+ const area=document.getElementById("options");
+ area.innerHTML="";
+ current.forEach(player=>{
+  const b=document.createElement("button");
+  b.textContent=player;
+  b.onclick=()=>choose(player);
+  area.appendChild(b);
+ });
+ document.getElementById("message").textContent="Bir futbolcu seç!";
+}
+
+function choose(player){
+ if(squad.length>=11||squad.includes(player))return;
+ squad.push(player);
+ document.getElementById("count").textContent=squad.length;
+ document.getElementById("squad").textContent=squad.map((p,i)=>(i+1)+". "+p).join(" | ");
+ document.getElementById("options").innerHTML="";
+ document.getElementById("message").textContent=
+ squad.length===11?"Tebrikler! İlk 11'in tamamlandı!":"Futbolcun seçildi. Yeni dört oyuncu getirebilirsin.";
+}
+</script>
+</body>
+</html>
